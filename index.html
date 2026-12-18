@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#293b87">
+<title>Vocabulary Practice — 4 Groups</title>
+<style>
+:root{--blue:#293b87;--blue2:#364a9b;--blue3:#5169af;--lav:#d5dcf2;--cream:#fffbed;--cream2:#fff6d8;--line:#c8cfe1;--ink:#24366b;--soft:#ecf0fe;--good:#24735b;--bad:#bd4d55;--shadow:0 16px 52px rgba(37,54,112,.16)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:"Avenir Next","Segoe UI",Arial,sans-serif;color:var(--ink)}
+body{background:var(--lav);background-image:radial-gradient(circle at 8% 10%,#ffffff88 0 2px,transparent 3px),radial-gradient(circle at 90% 85%,#fdfcf488 0 2px,transparent 3px);background-size:95px 95px,115px 115px;padding:20px 20px 32px}
+button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #7998ef;outline-offset:3px}
+#app{max-width:1250px;margin:auto}
+.toprail{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 3px 15px;flex-wrap:wrap}
+.tinylabel{font-size:.77rem;letter-spacing:.13em;font-weight:850;color:#52629d;text-transform:uppercase;white-space:nowrap}
+.tabrow{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.grouptab{border:1.5px solid #acb7dd;border-radius:99px;background:#f8f8ff99;color:#354b87;font-size:.81rem;font-weight:770;padding:9px 13px;transition:.15s}
+.grouptab:hover{background:#fff}
+.grouptab.current{background:var(--blue);border-color:var(--blue);color:#fff}
+.slide{background:var(--cream);border-radius:11px;min-height:690px;box-shadow:var(--shadow);overflow:hidden;position:relative;display:flex;flex-direction:column;border:1px solid #ffffff85}
+.slide.dark{background:var(--blue);color:var(--cream)}
+.head{padding:30px 38px 23px;position:relative;overflow:hidden}
+.head.darkhead{background:var(--blue);color:var(--cream)}
+.slide.dark .head{background:transparent;color:var(--cream)}
+.kicker{display:flex;align-items:center;justify-content:space-between;gap:15px;position:relative;z-index:2;border-bottom:1px solid currentColor;padding-bottom:11px;font-size:.8rem;font-weight:740;letter-spacing:.07em;color:inherit;opacity:.94}
+.h1line{display:flex;align-items:center;justify-content:space-between;gap:22px;position:relative;z-index:1;margin-top:27px}
+h1{font-family:"Liberation Sans Narrow","Arial Narrow",Impact,"DejaVu Sans Condensed",sans-serif;letter-spacing:-.032em;font-stretch:condensed;font-weight:900;font-size:clamp(43px,6.1vw,82px);line-height:.95;margin:0 0 10px}
+.h1line p{margin:0;font-size:1.02rem;line-height:1.4;max-width:650px;opacity:.94}
+.star{width:85px;height:85px;flex:none;color:currentColor;opacity:.96;filter:drop-shadow(0 3px 1px #0000000c)}
+.star.small{width:44px;height:44px}
+.body{padding:24px 37px 27px;position:relative;flex:1;z-index:1}
+.stagelead{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.instructions{font-weight:740;font-size:.96rem;line-height:1.35}
+.counter{font-size:.85rem;font-weight:850;padding:8px 13px;border:1px solid #c7cfe9;background:#e8edfb;border-radius:99px;color:var(--blue)}
+.slide.dark .counter{border-color:#9eaee1;background:#43579c;color:white}
+.learn-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.learn-card{position:relative;display:flex;flex-direction:column;text-align:left;background:#fffefa;border:1.5px solid #e1e2d5;border-radius:12px;min-height:143px;padding:15px 15px 13px;color:var(--blue);transition:transform .15s,background .15s,box-shadow .15s}
+.learn-card:hover{transform:translateY(-2px);box-shadow:0 7px 12px #2439831f}
+.learn-card.playing{background:#e8edff;border-color:#5b78bb;box-shadow:0 0 0 3px #7899df50}
+.learn-card.heard{border-color:#a6b9dc}
+.cardtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cardnum{font-size:.76rem;opacity:.55;font-weight:800;letter-spacing:.09em}
+.speaker{display:grid;place-items:center;background:var(--blue);color:white;width:32px;height:32px;border-radius:50%}
+.word{font-size:clamp(1.1rem,1.8vw,1.52rem);font-weight:900;letter-spacing:-.02em;overflow-wrap:anywhere;line-height:1.18;margin-top:9px}
+.ipa{font-size:.85rem;color:#596c99;margin-top:5px;font-weight:600;min-height:1.1em}
+.ru{border-top:1px solid #e0e3ef;padding-top:9px;margin-top:auto;font-size:.87rem;font-weight:640;color:#4f5876;line-height:1.2}
+.slide.dark .body{padding-top:23px}
+.matchlayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:8px}
+.matchcolumn{display:flex;flex-direction:column;gap:8px;min-width:0}
+.coltitle{text-transform:uppercase;font-size:.74rem;letter-spacing:.15em;font-weight:900;opacity:.8;margin:0 0 3px 3px}
+.matchtile{min-height:49px;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:1.5px solid #9aabd7;border-radius:9px;color:var(--blue);background:#fffbed;padding:11px 15px;font-size:1rem;font-weight:760;transition:.13s}
+.matchtile:hover:not(:disabled){background:#ffffff;transform:translateY(-1px)}
+.matchtile.selected{border-color:#f7d998;box-shadow:0 0 0 3px #fff0b25e;background:#fff5d5}
+.matchtile.done{background:#dceee0;border-color:#8ec3a4;color:#186345;cursor:default}
+.matchtile.error{background:#ffe5e5;border-color:#ffb1b1;animation:shake .24s}
+.mini{display:grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:#e6e9f4;color:#3a4c92;font-size:.78rem}
+.matchtile.done .mini{background:#b4dcc1;color:#176744}
+@keyframes shake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-3px)}}
+.missing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.missing-card{background:#fffefa;border:1.5px solid #dfe3ef;border-radius:12px;padding:13px 15px 16px;min-height:119px;transition:.16s}
+.missing-card.correct{background:#ecf9ef;border-color:#89bf9b}
+.missing-card.incorrect{background:#fff0ee;border-color:#e0a4a4}
+.mcardtop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.clue{font-size:.86rem;color:#64719a;font-weight:750}
+.qmark{font-size:1rem;font-weight:900;color:#929fc1}
+.spelling{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin-top:12px;min-height:44px}
+.letter{display:grid;place-items:center;min-width:27px;height:39px;font-size:clamp(1.14rem,2vw,1.54rem);font-weight:900;line-height:1;border-bottom:2px solid #ccd4e8;color:var(--blue)}
+.letter.gap{height:40px;width:31px;min-width:31px;border:2px solid #afbedf;border-radius:6px;background:#eef2ff;text-align:center;padding:0;text-transform:lowercase;caret-color:var(--blue);font-size:1.4rem}
+.letter.gap:focus{background:white;border-color:#526baf;outline:2px solid #839ad0;outline-offset:1px}
+.missing-card.correct .letter.gap{border-color:#78af92;background:#e3f5e9}
+.missing-card.incorrect .letter.gap{border-color:#d6898b;background:#ffeded}
+.feedbackline{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:18px 0 0;min-height:49px}
+.feedback{font-size:.89rem;font-weight:710;color:#606b95;line-height:1.4;flex:1;min-width:200px}
+.slide.dark .feedback{color:#d8e1ff}
+.feedback.good{color:var(--good)}.slide.dark .feedback.good{color:#c7f1cf}
+.feedback.bad{color:var(--bad)}.slide.dark .feedback.bad{color:#ffd7d7}
+.tools{display:flex;gap:9px;flex-wrap:wrap}
+.action{border:1.5px solid #9caed4;border-radius:9px;background:transparent;color:var(--blue);padding:10px 16px;font-weight:800;font-size:.89rem}
+.action:hover{background:#e7edff}
+.action.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.action.primary:hover{background:#4055a1}
+.slide.dark .action{color:var(--cream);border-color:#9fb0db}
+.slide.dark .action:hover{background:#5264a4}
+.slide.dark .action.primary{background:var(--cream);color:var(--blue);border-color:var(--cream)}
+.slidenav{margin-top:auto;padding:17px 37px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #e1e4dc;background:#fffdf1}
+.slide.dark .slidenav{background:#24377e;border-color:#7e91c2}
+.navbtn{border:1.5px solid var(--blue);border-radius:8px;padding:11px 18px;font-weight:900;background:transparent;color:var(--blue);min-width:120px}
+.navbtn.next{background:var(--blue);color:white}
+.navbtn:disabled{opacity:.3;cursor:default}
+.navbtn:not(:disabled):hover{filter:brightness(1.2)}
+.slide.dark .navbtn{border-color:#a7b3df;color:#fff}
+.slide.dark .navbtn.next{background:var(--cream);color:var(--blue);border-color:var(--cream)}
+.stepdots{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+.dot{width:8px;height:8px;border-radius:99px;background:#c4cce1}
+.dot.current{width:27px;background:var(--blue)}
+.dot.past{background:#7c8dc0}
+.slide.dark .dot.current{background:var(--cream)}
+.bottomtiny{text-align:center;margin:10px auto 0;color:#586ba3;font-size:.76rem;letter-spacing:.04em}
+@media (max-width:1020px){body{padding:14px}.learn-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.head{padding:25px 26px 19px}.body{padding:22px 26px}.star{width:66px;height:66px}.slidenav{padding:15px 25px}}
+@media (max-width:740px){body{padding:8px 8px 22px}.toprail{display:block}.tinylabel{margin-bottom:10px}.tabrow{justify-content:flex-start;overflow:auto;flex-wrap:nowrap;padding-bottom:5px}.grouptab{white-space:nowrap;font-size:.76rem;padding:8px}.slide{min-height:unset}.head{padding:18px 18px 17px}.body{padding:18px}.h1line{margin-top:22px;gap:12px}.h1line h1{font-size:clamp(38px,9vw,66px)}.h1line p{font-size:.87rem}.star{width:52px;height:52px}.learn-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.learn-card{min-height:133px;padding:12px}.word{font-size:1.2rem}.matchlayout{gap:9px}.matchtile{font-size:.81rem;padding:9px;min-height:58px}.missing-grid{gap:8px}.missing-card{padding:12px 9px}.letter{min-width:21px;font-size:1.17rem;height:34px}.letter.gap{width:25px;min-width:25px;height:35px;font-size:1.1rem}.slidenav{padding:13px}.navbtn{min-width:88px;padding:10px;font-size:.82rem}}
+@media(max-width:440px){.learn-card{min-height:140px}.ipa{font-size:.75rem}.ru{font-size:.8rem}.missing-grid{grid-template-columns:1fr}.missing-card{padding:13px}.letter{min-width:26px}.letter.gap{width:29px;min-width:29px}.matchtile{min-height:62px;font-size:.75rem;line-height:1.2}.mini{min-width:20px;height:22px;font-size:.65rem}.dot:not(.current){display:none}.star{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+const GROUPS=[
+ {name:'Actions / Verbs',words:[
+  ['ask','/ɑːsk/','спрашивать, просить'],
+  ['agree','/əˈɡriː/','соглашаться'],
+  ['argue','/ˈɑːɡjuː/','спорить'],
+  ['promise','/ˈprɒmɪs/','обещать; обещание'],
+  ['learn','/lɜːn/','учиться, узнавать'],
+  ['try','/traɪ/','пытаться'],
+  ['change','/tʃeɪndʒ/','менять(ся); изменение'],
+  ['use','/juːz/','использовать']
+ ]},
+ {name:'Feelings & Character',words:[
+  ['kind','/kaɪnd/','добрый'],
+  ['polite','/pəˈlaɪt/','вежливый'],
+  ['angry','/ˈæŋɡri/','злой'],
+  ['tired','/ˈtaɪəd/','уставший'],
+  ['busy','/ˈbɪzi/','занятый'],
+  ['careful','/ˈkeəfəl/','осторожный, внимательный'],
+  ['ready','/ˈredi/','готовый']
+ ]},
+ {name:'Describing Things',words:[
+  ['different','/ˈdɪfrənt/','другой, различный'],
+  ['difficult','/ˈdɪfɪkəlt/','трудный'],
+  ['easy','/ˈiːzi/','лёгкий'],
+  ['important','/ɪmˈpɔːtənt/','важный'],
+  ['possible','/ˈpɒsəbəl/','возможный'],
+  ['useful','/ˈjuːsfəl/','полезный']
+ ]},
+ {name:'Study, Work & Plans',words:[
+  ['idea','/aɪˈdɪə/','идея'],
+  ['task','/tɑːsk/','задание, задача'],
+  ['goal','/ɡəʊl/','цель'],
+  ['job','/dʒɒb/','работа, профессия']
+ ]}
+];
+const STAGES=[{name:'Listen & Learn',desc:'Нажми на карточку, чтобы услышать слово.'},{name:'Match the Words',desc:'Выбери слово слева, затем его русский перевод справа.'},{name:'Missing Letters',desc:'Впиши пропущенные буквы. Перевод поможет вспомнить слово.'}];
+const TOTAL=GROUPS.length*3;
+const app=document.getElementById('app');
+const state={page:0,practice:{},voice:null,speaking:null,notice:'',noticeType:''};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function shuffle(items){let a=items.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function star(size=''){return `<svg class="star ${size}" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0 56 34 71 9 64 41 92 19 70 47 100 50 70 55 92 80 63 60 72 92 55 66 50 100 44 66 28 92 36 61 8 81 30 55 0 50 31 44 9 19 36 40 29 8 44 34Z"/></svg>`;}
+function soundIcon(){return '<svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 9a5 5 0 0 1 0 6"/><path d="M18 5a10 10 0 0 1 0 14"/></svg>';}
+function createMask(w){
+ const word=w[0], indices=Array.from({length:Math.max(0,word.length-2)},(_,i)=>i+1);
+ let count=word.length<=4?1:word.length<=6?2:word.length<=8?2:3;
+ count=Math.min(count,indices.length);
+ let all=shuffle(indices), picked=[];
+ for(const pos of all){if(!picked.some(x=>Math.abs(x-pos)===1)){picked.push(pos);if(picked.length===count)break;}}
+ for(const pos of all){if(picked.length===count)break;if(!picked.includes(pos))picked.push(pos);}
+ return {id:word,holes:picked.sort((a,b)=>a-b),typed:{}};
+}
+function newMatch(g){const words=GROUPS[g].words;const en=shuffle(words.map(w=>w[0]));let ru=shuffle(en);for(let n=0;n<150&&ru.some((x,i)=>x===en[i]);n++)ru=shuffle(en);
+ // Guaranteed misalignment, even if random shuffles happen to match a row.
+ if(ru.some((x,i)=>x===en[i])){let shift=1+Math.floor(Math.random()*(en.length-1));ru=en.map((_,i)=>en[(i+shift)%en.length]);}
+ return {en,ru,matched:new Set(),selected:null};}
+function newMissing(g){return {list:shuffle(GROUPS[g].words.map(createMask)),checked:false};}
+function dataFor(g){if(!state.practice[g])state.practice[g]={heard:new Set(),match:newMatch(g),missing:newMissing(g)};return state.practice[g];}
+function current(){return {g:Math.floor(state.page/3),stage:state.page%3};}
+function labelStage(s){return ['01 / LISTEN','02 / MATCH','03 / SPELL'][s]}
+function render(){const {g,stage}=current(),group=GROUPS[g],p=dataFor(g),dark=stage===1;
+ app.innerHTML=`<div class="toprail"><div class="tinylabel">${String(state.page+1).padStart(2,'0')} / ${TOTAL} &nbsp;·&nbsp; ${labelStage(stage)}</div><nav class="tabrow" aria-label="Groups">${GROUPS.map((a,i)=>`<button class="grouptab ${i===g?'current':''}" data-group="${i}" aria-current="${i===g?'page':'false'}">${String(i+1).padStart(2,'0')}&nbsp; ${esc(a.name)}</button>`).join('')}</nav></div>
+ <main class="slide ${dark?'dark':''}" aria-label="${esc(group.name)}, ${esc(STAGES[stage].name)}">
+ <header class="head ${stage===0?'darkhead':''}"><div class="kicker"><span>GROUP ${String(g+1).padStart(2,'0')} / 04</span><span>${esc(STAGES[stage].name.toUpperCase())}</span></div><div class="h1line"><div><h1>${esc(group.name)}</h1><p>${esc(STAGES[stage].desc)}</p></div>${star()}</div></header>
+ <section class="body">${stage===0?renderListen(g,p):stage===1?renderMatch(g,p):renderMissing(g,p)}</section>
+ <footer class="slidenav"><button class="navbtn" data-nav="prev" ${state.page===0?'disabled':''}>← Back</button><div class="stepdots" aria-label="Progress">${Array.from({length:TOTAL},(_,i)=>`<span class="dot ${i===state.page?'current':i<state.page?'past':''}"></span>`).join('')}</div><button class="navbtn next" data-nav="next">${state.page===TOTAL-1?'↻ Restart':'Next →'}</button></footer></main>`;
+ bind();
+}
+function renderListen(g,p){return `<div class="stagelead"><div class="instructions">Tap a word to hear it · British English</div><div class="counter" id="counter">${p.heard.size} / ${GROUPS[g].words.length} listened</div></div><div class="learn-grid">${GROUPS[g].words.map((w,i)=>`<button class="learn-card ${p.heard.has(w[0])?'heard':''} ${state.speaking===w[0]?'playing':''}" data-speak="${esc(w[0])}" aria-label="Listen to ${esc(w[0])}"><span class="cardtop"><span class="cardnum">WORD ${String(i+1).padStart(2,'0')}</span><span class="speaker">${soundIcon()}</span></span><span class="word">${esc(w[0])}</span><span class="ipa">${esc(w[1])}</span><span class="ru">${esc(w[2])}</span></button>`).join('')}</div><div class="feedbackline"><span class="feedback" id="soundFeedback">Нажми на любое слово. Озвучка зависит от голосов браузера.</span><div class="tools"><button class="action" data-reset="listen">↻ Listen again</button></div></div>`;}
+function tileHTML(text,id,side,i,done,selected){return `<button class="matchtile ${done?'done':''} ${selected?'selected':''}" data-pair="${side}" data-id="${esc(id)}" ${done?'disabled':''}><span>${esc(text)}</span><span class="mini">${done?'✓':side==='en'?String(i+1).padStart(2,'0'):'?'}</span></button>`;}
+function renderMatch(g,p){const m=p.match,dict=new Map(GROUPS[g].words.map(w=>[w[0],w]));return `<div class="stagelead"><div class="instructions">Find the correct pairs</div><div class="counter">${m.matched.size} / ${m.en.length} matched</div></div><div class="matchlayout"><div class="matchcolumn"><div class="coltitle">English</div>${m.en.map((id,i)=>tileHTML(id,id,'en',i,m.matched.has(id),m.selected===id)).join('')}</div><div class="matchcolumn"><div class="coltitle">Перевод</div>${m.ru.map((id,i)=>tileHTML(dict.get(id)[2],id,'ru',i,m.matched.has(id),false)).join('')}</div></div><div class="feedbackline"><span class="feedback ${esc(state.noticeType)}" id="matchFeedback">${esc(state.notice||'Выбери слово слева, затем подходящий перевод справа.')}</span><div class="tools"><button class="action" data-reset="match">↻ Shuffle & retry</button></div></div>`;}
+function renderMissing(g,p){const m=p.missing;let count=m.list.reduce((a,x)=>a+x.holes.filter(pos=>x.typed[pos]?.toLowerCase()===x.id[pos]).length,0),all=m.list.reduce((n,x)=>n+x.holes.length,0);
+ return `<div class="stagelead"><div class="instructions">Fill in the missing letters</div><div class="counter">${m.checked?count+' / '+all+' letters':' '+m.list.length+' words'}</div></div><div class="missing-grid">${m.list.map((x,idx)=>{const correct=x.holes.every(pos=>x.typed[pos]?.toLowerCase()===x.id[pos]);const status=m.checked?(correct?'correct':'incorrect'):'';let ru=GROUPS[g].words.find(w=>w[0]===x.id)[2];return `<div class="missing-card ${status}" data-card="${idx}"><div class="mcardtop"><span class="clue">${esc(ru)}</span><span class="qmark">${m.checked?(correct?'✓':'!'):String(idx+1).padStart(2,'0')}</span></div><div class="spelling" aria-label="Complete spelling of ${esc(x.id)}">${Array.from(x.id).map((letter,i)=>x.holes.includes(i)?`<input class="letter gap" type="text" inputmode="text" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" data-wordidx="${idx}" data-pos="${i}" value="${esc(x.typed[i]||'')}" aria-label="Missing letter ${i+1} for word ${idx+1}">`:`<span class="letter">${esc(letter)}</span>`).join('')}</div></div>`;}).join('')}</div><div class="feedbackline"><span class="feedback ${m.checked?(count===all?'good':'bad'):''}" id="spellFeedback">${m.checked?(count===all?'✓ Всё правильно! Отличная работа.':`Правильно: ${count} из ${all} букв. Проверь подсвеченные слова.`):'Впиши только недостающие буквы. Ответ можно исправлять.'}</span><div class="tools"><button class="action" data-reset="missing">↻ New letters</button><button class="action primary" data-check>Check answers ✓</button></div></div>`;}
+function bind(){document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>goto(Number(b.dataset.group)*3));document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>navigate(b.dataset.nav));document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>reset(b.dataset.reset));const {g,stage}=current();if(stage===0){document.querySelectorAll('[data-speak]').forEach(b=>b.onclick=()=>speak(b.dataset.speak,g));}if(stage===1){document.querySelectorAll('[data-pair]').forEach(b=>b.onclick=()=>choosePair(b));}if(stage===2){document.querySelectorAll('[data-wordidx]').forEach(el=>{el.addEventListener('input',()=>typeLetter(el));el.addEventListener('keydown',e=>onLetterKey(e,el));el.addEventListener('paste',e=>onPaste(e,el));});document.querySelector('[data-check]').onclick=checkLetters;}}
+function goto(page){if('speechSynthesis' in window)window.speechSynthesis.cancel();state.page=Math.max(0,Math.min(TOTAL-1,page));state.speaking=null;state.notice='';state.noticeType='';render();window.scrollTo({top:0,behavior:'instant'});}
+function navigate(dir){if(dir==='prev')return goto(state.page-1);if(state.page<TOTAL-1)return goto(state.page+1);state.page=0;state.practice={};goto(0);}
+function speak(word,g){const p=dataFor(g);p.heard.add(word);document.querySelectorAll('[data-speak]').forEach(b=>{b.classList.toggle('heard',p.heard.has(b.dataset.speak));b.classList.toggle('playing',b.dataset.speak===word);});const counter=document.getElementById('counter');if(counter)counter.textContent=`${p.heard.size} / ${GROUPS[g].words.length} listened`;
+ const synth=window.speechSynthesis,feedback=document.getElementById('soundFeedback');if(!synth){if(feedback)feedback.textContent='Озвучка недоступна в этом браузере.';return;}synth.cancel();const u=new SpeechSynthesisUtterance(word);u.lang='en-GB';u.rate=.84;u.pitch=1;const vs=synth.getVoices();const v=vs.find(v=>v.lang.toLowerCase()==='en-gb')||vs.find(v=>v.lang.toLowerCase().startsWith('en-'));if(v)u.voice=v;u.onend=()=>document.querySelector(`[data-speak="${word}"]`)?.classList.remove('playing');u.onerror=()=>{document.querySelector(`[data-speak="${word}"]`)?.classList.remove('playing');if(feedback)feedback.textContent='Не удалось включить голос. Проверь настройки озвучивания браузера.';};synth.speak(u);}
+function choosePair(button){const {g}=current(),m=dataFor(g).match,id=button.dataset.id;const field=button.dataset.pair;if(field==='en'){m.selected=m.selected===id?null:id;state.notice='';state.noticeType='';render();return;}if(!m.selected){state.notice='Сначала выбери английское слово слева.';state.noticeType='';render();return;}if(m.selected===id){m.matched.add(id);m.selected=null;state.notice=m.matched.size===m.en.length?'✓ Все пары найдены!':`✓ Верно! ${m.matched.size} / ${m.en.length}`;state.noticeType='good';render();return;}
+ button.classList.add('error');const f=document.querySelector('#matchFeedback');if(f){f.textContent='Пока неверно. Попробуй другой перевод.';f.classList.add('bad');}setTimeout(()=>button.classList.remove('error'),350);}
+function typeLetter(el){const {g}=current(),m=dataFor(g).missing,idx=Number(el.dataset.wordidx),pos=Number(el.dataset.pos);el.value=el.value.replace(/[^a-zA-Z]/g,'').slice(-1).toLowerCase();m.list[idx].typed[pos]=el.value;m.checked=false;document.querySelectorAll('.missing-card').forEach(c=>c.classList.remove('correct','incorrect'));document.querySelectorAll('.qmark').forEach((q,i)=>q.textContent=String(i+1).padStart(2,'0'));const f=document.getElementById('spellFeedback');if(f){f.textContent='Впиши только недостающие буквы. Ответ можно исправлять.';f.classList.remove('good','bad');}if(el.value){const gaps=[...document.querySelectorAll(`input[data-wordidx="${idx}"]`)];let i=gaps.indexOf(el);if(i+1<gaps.length)gaps[i+1].focus();}}
+function onLetterKey(e,el){if(e.key==='Backspace'&&!el.value){const gaps=[...document.querySelectorAll(`input[data-wordidx="${el.dataset.wordidx}"]`)];let idx=gaps.indexOf(el);if(idx>0){gaps[idx-1].focus();gaps[idx-1].value='';let {g}=current();dataFor(g).missing.list[Number(el.dataset.wordidx)].typed[Number(gaps[idx-1].dataset.pos)]='';}}}
+function onPaste(e,el){let txt=e.clipboardData?.getData('text')?.replace(/[^a-zA-Z]/g,'').toLowerCase()||'';if(!txt)return;e.preventDefault();const inputs=[...document.querySelectorAll(`input[data-wordidx="${el.dataset.wordidx}"]`)];const n=inputs.indexOf(el);const {g}=current(),m=dataFor(g).missing;for(let i=n;i<inputs.length&&i-n<txt.length;i++){inputs[i].value=txt[i-n];m.list[Number(el.dataset.wordidx)].typed[Number(inputs[i].dataset.pos)]=txt[i-n];}m.checked=false;inputs[Math.min(inputs.length-1,n+txt.length)]?.focus();document.querySelectorAll('.missing-card').forEach(c=>c.classList.remove('correct','incorrect'));}
+function checkLetters(){const {g}=current();dataFor(g).missing.checked=true;render();}
+function reset(kind){const {g}=current(),p=dataFor(g);if(kind==='listen'){p.heard=new Set();window.speechSynthesis?.cancel();state.speaking=null;}if(kind==='match'){p.match=newMatch(g);}if(kind==='missing'){p.missing=newMissing(g);}state.notice='';state.noticeType='';render();}
+render();
+</script>
+</body>
+</html>
